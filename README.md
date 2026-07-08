@@ -3,7 +3,11 @@
 ![agentic-handbook banner](assets/banner.png)
 
 [![CI](https://github.com/robinjose911/agentic-handbook/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![Docs: online](https://img.shields.io/badge/Docs-online-brightgreen.svg)](https://robinjose911.github.io/agentic-handbook/)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Chapters: 19](https://img.shields.io/badge/Chapters-19-orange.svg)
+![Templates: 16](https://img.shields.io/badge/Templates-16-9cf.svg)
+![Diagrams: 15 mermaid](https://img.shields.io/badge/Diagrams-15%20mermaid-yellow.svg)
 ![Examples: 5 runnable](https://img.shields.io/badge/Examples-5%20runnable-green.svg)
 ![Provider: mock / offline](https://img.shields.io/badge/Provider-mock%20%2F%20offline-lightgrey.svg)
 

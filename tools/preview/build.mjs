@@ -191,7 +191,23 @@ export async function build() {
       await fs.copyFile(file, outPath);
     }
   }
+
+  // A plain static host (GitHub Pages) has no server-side "/" -> README.html rule like serve.mjs
+  // does, so every directory that got a README.html needs a physical index.html alongside it.
+  await addIndexFallbacks(DIST);
+
   return DIST;
+}
+
+async function addIndexFallbacks(dir) {
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) await addIndexFallbacks(path.join(dir, entry.name));
+  }
+  const readme = path.join(dir, "README.html");
+  const index = path.join(dir, "index.html");
+  if ((await exists(readme)) && !(await exists(index))) {
+    await fs.copyFile(readme, index);
+  }
 }
 
 // Run when invoked directly (not when imported by the unit test).

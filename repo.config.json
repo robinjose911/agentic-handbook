@@ -60,7 +60,11 @@
   ],
   "badges": [
     { "label": "CI", "kind": "github-actions", "workflow": "ci.yml" },
+    { "label": "Docs", "kind": "static", "message": "online", "color": "brightgreen", "href": "https://robinjose911.github.io/agentic-handbook/" },
     { "label": "License", "kind": "static", "message": "MIT", "color": "blue" },
+    { "label": "Chapters", "kind": "static", "message": "19", "color": "orange" },
+    { "label": "Templates", "kind": "static", "message": "16", "color": "9cf" },
+    { "label": "Diagrams", "kind": "static", "message": "15 mermaid", "color": "yellow" },
     { "label": "Examples", "kind": "static", "message": "5 runnable", "color": "green" },
     { "label": "Provider", "kind": "static", "message": "mock / offline", "color": "lightgrey" }
   ],
