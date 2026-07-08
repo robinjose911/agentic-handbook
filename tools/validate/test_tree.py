@@ -21,8 +21,13 @@ REQUIRED_PATHS = [
 ]
 
 
+GIT_IGNORED_OPTIONAL_PATHS = {"CLAUDE.md"}
+
+
 @pytest.mark.parametrize("rel", REQUIRED_PATHS)
 def test_required_path_exists(rel):
+    if rel in GIT_IGNORED_OPTIONAL_PATHS and not os.path.exists(os.path.join(REPO, rel)):
+        pytest.skip(f"{rel} is git-ignored build context; not present in this checkout")
     assert os.path.exists(os.path.join(REPO, rel)), f"missing required path: {rel}"
 
 
@@ -68,6 +73,8 @@ def test_samples_and_claude_md_are_git_ignored():
 
 
 def test_claude_md_has_required_sections():
+    if not os.path.exists(os.path.join(REPO, "CLAUDE.md")):
+        pytest.skip("CLAUDE.md is git-ignored build context; not present in this checkout")
     with open(os.path.join(REPO, "CLAUDE.md"), encoding="utf-8") as fh:
         text = fh.read()
     for heading in ["What this repo is", "Build conventions", "Where the tooling lives",
